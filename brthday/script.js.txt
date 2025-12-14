@@ -1,0 +1,50 @@
+const cake = document.getElementById("cake");
+const flames = document.querySelectorAll(".flame");
+const title = document.getElementById("title");
+const message = document.getElementById("message");
+
+// STEP 1: Show cake + light candles
+setTimeout(() => {
+  cake.style.opacity = 1;
+  flames.forEach(f => f.style.display = "block");
+}, 500);
+
+// STEP 2: Blow candles
+setTimeout(() => {
+  flames.forEach(f => f.style.display = "none");
+}, 2500);
+
+// STEP 3: Party poppers diagonally from bottom
+setTimeout(() => {
+  for(let i=0;i<35;i++){
+    createPopper();
+  }
+}, 3000);
+
+// STEP 4: Cake burst
+setTimeout(() => {
+  cake.classList.add("burst");
+}, 4200);
+
+// STEP 5: Show birthday text
+setTimeout(() => {
+  title.classList.add("show");
+  message.classList.add("show");
+}, 4800);
+
+// Popper creator
+function createPopper(){
+  const p = document.createElement("div");
+  p.className = "popper";
+  p.innerHTML = "🎉";
+  p.style.left = Math.random()*100 + "vw";
+
+  const x = (Math.random()*500 - 250) + "px";
+  const y = (-Math.random()*600 - 200) + "px";
+
+  p.style.setProperty("--x",x);
+  p.style.setProperty("--y",y);
+
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),2500);
+}
